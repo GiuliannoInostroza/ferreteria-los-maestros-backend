@@ -13,7 +13,7 @@ import com.los_maestros.contenido.service.BlogService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/blogs")
+@RequestMapping("/api/v1/blogs")
 public class BlogController {
 
     private final BlogService service;

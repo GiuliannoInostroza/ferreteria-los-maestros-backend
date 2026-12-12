@@ -51,9 +51,12 @@ services:
       DB_USER: pedidos_app
       DB_PASSWORD: ${PEDIDOS_DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
+      CATALOGO_URL: http://ms-catalogo:8091/api/v1
     depends_on:
       db-pedidos:
         condition: service_healthy
+      ms-catalogo:
+        condition: service_started
 
   db-catalogo:
     image: mariadb:11.4

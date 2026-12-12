@@ -43,23 +43,23 @@ public class SecurityConfig {
         "/v3/api-docs/**",
         "/error"
     ).permitAll()
-        .requestMatchers(HttpMethod.GET, "/api/blogs", "/api/blogs/**")
+        .requestMatchers(HttpMethod.GET, "/api/v1/blogs", "/api/v1/blogs/**")
             .authenticated()
 
-        .requestMatchers(HttpMethod.POST, "/api/blogs")
+        .requestMatchers(HttpMethod.POST, "/api/v1/blogs")
             .hasRole("Administrador")
-        .requestMatchers(HttpMethod.PUT, "/api/blogs/**")
+        .requestMatchers(HttpMethod.PUT, "/api/v1/blogs/**")
             .hasRole("Administrador")
-        .requestMatchers(HttpMethod.DELETE, "/api/blogs/**")
+        .requestMatchers(HttpMethod.DELETE, "/api/v1/blogs/**")
             .hasRole("Administrador")
 
-        .requestMatchers(HttpMethod.POST, "/api/contactos")
+        .requestMatchers(HttpMethod.POST, "/api/v1/contactos")
             .authenticated()
 
-        .requestMatchers(HttpMethod.GET, "/api/contactos", "/api/contactos/**")
+        .requestMatchers(HttpMethod.GET, "/api/v1/contactos", "/api/v1/contactos/**")
             .hasRole("Administrador")
 
-        .requestMatchers(HttpMethod.DELETE, "/api/contactos/**")
+        .requestMatchers(HttpMethod.DELETE, "/api/v1/contactos/**")
             .hasRole("Administrador")
 
         .anyRequest().denyAll()
@@ -90,7 +90,7 @@ public class SecurityConfig {
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
 
-        source.registerCorsConfiguration("/api/**", c);
+        source.registerCorsConfiguration("/api/v1/**", c);
 
         return source;
     }

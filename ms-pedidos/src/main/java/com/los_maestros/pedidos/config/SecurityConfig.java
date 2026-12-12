@@ -30,10 +30,10 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html",
                     "/v3/api-docs/**", "/error").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/pedidos").authenticated()
-                .requestMatchers(HttpMethod.GET, "/api/pedidos/mios").authenticated()
-                .requestMatchers(HttpMethod.GET, "/api/pedidos/reportes/detalles").hasRole("Administrador")
-                .requestMatchers("/api/pedidos/**").hasAnyRole("Administrador", "Vendedor")
+                .requestMatchers(HttpMethod.POST, "/api/v1/pedidos").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/pedidos/mios").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/pedidos/reportes/detalles").hasRole("Administrador")
+                .requestMatchers("/api/v1/pedidos/**").hasAnyRole("Administrador", "Vendedor")
                 .anyRequest().denyAll())
             .exceptionHandling(e -> e.authenticationEntryPoint(
                 new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
@@ -48,7 +48,7 @@ public class SecurityConfig {
         c.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         c.setAllowedHeaders(List.of("Content-Type", "Authorization"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/api/**", c);
+        source.registerCorsConfiguration("/api/v1/**", c);
         return source;
     }
 }

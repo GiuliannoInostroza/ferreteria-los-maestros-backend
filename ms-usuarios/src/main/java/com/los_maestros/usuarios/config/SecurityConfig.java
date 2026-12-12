@@ -34,10 +34,10 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/api/auth/renovar").authenticated()
-                .requestMatchers("/api/auth/**", "/swagger-ui/**",
+                .requestMatchers("/api/v1/auth/renovar").authenticated()
+                .requestMatchers("/api/v1/auth/**", "/swagger-ui/**",
                     "/swagger-ui.html", "/v3/api-docs/**", "/error").permitAll()
-                .requestMatchers("/api/usuarios/**").hasRole("Administrador")
+                .requestMatchers("/api/v1/usuarios/**").hasRole("Administrador")
                 .anyRequest().denyAll())
             .exceptionHandling(e -> e.authenticationEntryPoint(
                 new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
@@ -52,7 +52,7 @@ public class SecurityConfig {
         c.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         c.setAllowedHeaders(List.of("Content-Type", "Authorization"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/api/**", c);
+        source.registerCorsConfiguration("/api/v1/**", c);
         return source;
     }
 }

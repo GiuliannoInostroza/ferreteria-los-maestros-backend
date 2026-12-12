@@ -13,7 +13,7 @@ import com.los_maestros.contenido.service.ContactoService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/contactos")
+@RequestMapping("/api/v1/contactos")
 public class ContactoController {
 
     private final ContactoService service;

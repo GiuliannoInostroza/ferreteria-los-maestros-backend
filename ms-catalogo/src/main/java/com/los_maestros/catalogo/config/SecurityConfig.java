@@ -30,17 +30,17 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html",
                     "/v3/api-docs/**", "/error").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/productos/alertas")
+                .requestMatchers(HttpMethod.GET, "/api/v1/productos/alertas")
                     .hasAnyRole("Administrador", "Vendedor")
-                .requestMatchers(HttpMethod.POST, "/api/productos/descontar-stock")
+                .requestMatchers(HttpMethod.POST, "/api/v1/productos/descontar-stock")
                     .authenticated()
-                .requestMatchers(HttpMethod.GET, "/api/catalogo/**",
-                    "/api/productos/**", "/api/categorias/**",
-                    "/api/ofertas/**").authenticated()
-                .requestMatchers(HttpMethod.PUT, "/api/productos/*/stock")
+                .requestMatchers(HttpMethod.GET, "/api/v1/catalogo/**",
+                    "/api/v1/productos/**", "/api/v1/categorias/**",
+                    "/api/v1/ofertas/**").authenticated()
+                .requestMatchers(HttpMethod.PUT, "/api/v1/productos/*/stock")
                     .hasAnyRole("Administrador", "Vendedor")
-                .requestMatchers("/api/productos/**", "/api/categorias/**",
-                    "/api/ofertas/**").hasRole("Administrador")
+                .requestMatchers("/api/v1/productos/**", "/api/v1/categorias/**",
+                    "/api/v1/ofertas/**").hasRole("Administrador")
                 .anyRequest().denyAll())
             .exceptionHandling(e -> e.authenticationEntryPoint(
                 new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
@@ -55,7 +55,7 @@ public class SecurityConfig {
         c.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         c.setAllowedHeaders(List.of("Content-Type", "Authorization"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/api/**", c);
+        source.registerCorsConfiguration("/api/v1/**", c);
         return source;
     }
 }

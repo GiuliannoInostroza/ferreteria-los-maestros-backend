@@ -17,7 +17,7 @@ import com.los_maestros.usuarios.service.AuthService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/api/v1/auth")
 public class AuthController {
     private final AuthService auth;
 
